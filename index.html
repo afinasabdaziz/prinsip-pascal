@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fizik T5: Prinsip Pascal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fff4; /* Soft Green */
+        }
+        .main-container {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #ffe4e1; /* Soft Pink Border */
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #ec4899; /* Pink-600 */
+            border-bottom-color: #ec4899;
+        }
+        .btn-primary {
+            background-color: #34d399; /* Green-400 */
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #10b981; /* Green-500 */
+        }
+        .btn-secondary {
+            background-color: #f472b6; /* Pink-400 */
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #ec4899; /* Pink-500 */
+        }
+        .icon-bg {
+            background-color: #a7f3d0; /* Green-200 */
+            color: #065f46; /* Green-800 */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .quiz-option {
+            border: 2px solid #ddd;
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option:hover {
+            border-color: #f472b6; /* Pink-400 */
+            transform: translateY(-2px);
+        }
+        .quiz-option.selected {
+            background-color: #fbcfe8; /* Pink-200 */
+            border-color: #ec4899; /* Pink-500 */
+            color: #9d174d; /* Pink-800 */
+        }
+        .quiz-option.correct {
+            background-color: #d1fae5; /* Green-200 */
+            border-color: #10b981; /* Green-500 */
+            color: #065f46; /* Green-800 */
+        }
+        .quiz-option.incorrect {
+            background-color: #fee2e2; /* Red-200 */
+            border-color: #ef4444; /* Red-500 */
+            color: #991b1b; /* Red-800 */
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .review-explanation {
+            background-color: #f3f4f6;
+            border-left: 4px solid #34d399;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="main-container max-w-6xl mx-auto overflow-hidden">
+        <!-- Header -->
+        <header class="p-6 bg-gradient-to-br from-green-100 to-pink-100 border-b border-pink-200">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800">
+                        <i class="fas fa-water text-green-500"></i> Prinsip Pascal
+                    </h1>
+                    <p class="text-gray-600 mt-1">Modul Interaktif Fizik Tingkatan 5 KSSM</p>
+                </div>
+                <nav class="mt-4 md:mt-0">
+                    <a href="#" id="nav-nota" class="nav-link active px-4 py-2 font-semibold text-gray-700">
+                        <i class="fas fa-book-open mr-2"></i>Nota
+                    </a>
+                    <a href="#" id="nav-kuiz" class="nav-link px-4 py-2 font-semibold text-gray-700">
+                        <i class="fas fa-pencil-alt mr-2"></i>Kuiz
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="content" class="p-6 md:p-10">
+            <!-- Nota Section -->
+            <section id="nota-section" class="fade-in">
+                <!-- Definition -->
+                <div class="mb-12 p-6 bg-green-50 border-l-4 border-green-400 rounded-r-lg">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-lightbulb icon-bg mr-4"></i> Apa itu Prinsip Pascal?
+                    </h2>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Prinsip Pascal menyatakan bahawa apabila tekanan dikenakan pada sebarang titik dalam suatu bendalir yang tertutup, tekanan itu akan dihantar secara seragam ke semua arah dalam bendalir itu.
+                    </p>
+                    <img src="https://i.ibb.co/FkY87sK6/Pascal-s-Principle.png" alt="Rajah Prinsip Pascal" class="w-full rounded-lg mt-4 border border-pink-100">
+                </div>
+
+                <!-- Formula & Simulation Wrapper -->
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                     <div class="p-6 border border-pink-200 rounded-2xl">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-calculator icon-bg mr-4" style="background-color: #fce7f3; color: #9d174d;"></i> Formula Ajaib
+                        </h2>
+                        <img src="https://i.ibb.co/WNXNPzt9/481958128-2439111349753457-8255444630219276551-n.jpg" alt="Rajah Visual Formula Pascal" class="w-full rounded-lg my-4 border border-green-200 shadow-sm">
+                        <ul class="space-y-2 text-gray-600">
+                            <li><strong>F₁</strong> = Daya input (N) pada omboh kecil</li>
+                            <li><strong>A₁</strong> = Luas permukaan (m²) omboh kecil</li>
+                            <li><strong>F₂</strong> = Daya output (N) pada omboh besar</li>
+                            <li><strong>A₂</strong> = Luas permukaan (m²) omboh besar</li>
+                        </ul>
+                    </div>
+
+                    <!-- Interactive Simulation -->
+                     <div class="p-6 border border-green-200 rounded-2xl">
+                         <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-cogs icon-bg mr-4"></i> Simulasi Hidraulik
+                        </h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="f1" class="block font-medium text-gray-700">Daya Input, F₁ (N)</label>
+                                <input type="range" id="f1" min="10" max="100" value="50" class="w-full h-2 bg-pink-200 rounded-lg appearance-none cursor-pointer">
+                                <span id="f1-val" class="text-pink-600 font-bold">50 N</span>
+                            </div>
+                             <div>
+                                <label for="a1" class="block font-medium text-gray-700">Luas Omboh Kecil, A₁ (m²)</label>
+                                <input type="range" id="a1" min="1" max="10" value="2" class="w-full h-2 bg-green-200 rounded-lg appearance-none cursor-pointer">
+                                 <span id="a1-val" class="text-green-600 font-bold">2 m²</span>
+                            </div>
+                            <div>
+                                <label for="a2" class="block font-medium text-gray-700">Luas Omboh Besar, A₂ (m²)</label>
+                                <input type="range" id="a2" min="10" max="50" value="40" class="w-full h-2 bg-green-200 rounded-lg appearance-none cursor-pointer">
+                                 <span id="a2-val" class="text-green-600 font-bold">40 m²</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-gray-100 rounded-lg text-center">
+                            <p class="text-lg font-medium text-gray-800">Daya Output (F₂):</p>
+                            <p class="text-3xl font-bold text-blue-600" id="f2-result">1000.00 N</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aplikasi -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                        <i class="fas fa-tools text-pink-500"></i> Aplikasi dalam Kehidupan Seharian
+                    </h2>
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div class="p-6 bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                            <i class="fas fa-car-side fa-3x text-green-500 mb-4"></i>
+                            <h3 class="font-bold text-lg text-gray-800">Brek Hidraulik</h3>
+                            <img src="https://i.ibb.co/Swn0966S/aplikasi-prinsip-pascal-dalam-kehidupan-seharian-n.jpg" alt="Gambarajah Brek Hidraulik" class="w-full rounded-lg my-4 border border-pink-200 shadow-sm">
+                            <div class="text-gray-600 mt-2 text-left text-sm">
+                                <p class="mb-2">Apabila pedal brek ditekan, ia menolak omboh kecil dalam silinder utama dan menghasilkan tekanan tinggi pada bendalir brek (minyak).</p>
+                                <p>Mengikut Prinsip Pascal, tekanan ini dipindahkan ke omboh yang lebih besar pada roda. Daya yang digandakan terhasil, menolak pad brek dengan kuat pada cakera untuk memperlahankan dan menghentikan kereta.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                            <i class="fas fa-wrench fa-3x text-pink-500 mb-4"></i>
+                            <h3 class="font-bold text-lg text-gray-800">Jek Hidraulik</h3>
+                             <img src="https://i.ibb.co/ZzCVGpGf/Screenshot-2025-09-28-103345.png" alt="Gambarajah Jek Hidraulik" class="w-full rounded-lg my-4 border border-pink-200 shadow-sm">
+                            <div class="text-gray-600 mt-2 text-left text-sm">
+                                <p class="mb-2">Apabila pemegang jek digerakkan, ia menolak omboh kecil ke bawah, mengenakan daya kecil pada bendalir. Tekanan tinggi yang terhasil dipindahkan ke omboh besar.</p>
+                                <p>Oleh kerana luas permukaan omboh besar jauh lebih besar, daya output yang terhasil digandakan, membolehkan beban berat seperti kereta dapat diangkat dengan mudah.</p>
+                            </div>
+                        </div>
+                         <div class="p-6 bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                            <i class="fas fa-chair fa-3x text-green-500 mb-4"></i>
+                            <h3 class="font-bold text-lg text-gray-800">Kerusi Rawatan Gigi</h3>
+                             <img src="https://i.ibb.co/LXrjh0ZR/Screenshot-2025-09-28-104154.png" alt="Gambarajah Kerusi Rawatan Gigi" class="w-full rounded-lg my-4 border border-pink-200 shadow-sm">
+                            <div class="text-gray-600 mt-2 text-left text-sm">
+                                <p class="mb-2">Pam elektrik mengenakan daya kecil pada bendalir hidraulik dalam silinder kecil, menghasilkan tekanan tinggi. Tekanan ini dipindahkan ke silinder yang lebih besar di bawah kerusi.</p>
+                                <p>Daya output yang besar terhasil, membolehkan kerusi dinaikkan dan diturunkan dengan lancar dan senyap, walaupun dengan berat pesakit di atasnya.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Section -->
+                    <div class="mt-12">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                            <i class="fas fa-video text-green-500"></i> Video Pembelajaran Tambahan
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="p-6 bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                                <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center justify-center">
+                                    <i class="fas fa-play-circle fa-2x text-blue-500 mr-2"></i> Contoh Aplikasi Hidraulik
+                                </h3>
+                                <div class="aspect-w-16 aspect-h-9 w-full">
+                                    <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/jUNss2gDDVc?si=5pw8CD92mknxk6cY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                </div>
+                                <p class="text-gray-600 mt-4">Tonton video ini untuk melihat bagaimana Prinsip Pascal diaplikasikan dalam pelbagai peranti hidraulik.</p>
+                            </div>
+                            <div class="p-6 bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow">
+                                <h3 class="font-bold text-lg text-gray-800 mb-4 flex items-center justify-center">
+                                    <i class="fas fa-flask fa-2x text-purple-500 mr-2"></i> Eksperimen Prinsip Pascal
+                                </h3>
+                                <div class="aspect-w-16 aspect-h-9 w-full">
+                                    <iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/yAuXF2mvemQ?si=24qdKOilA6VcXj_6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                </div>
+                                <p class="text-gray-600 mt-4">Saksikan video eksperimen ini untuk memahami dengan lebih jelas konsep Prinsip Pascal secara praktikal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quiz Section -->
+            <section id="kuiz-section" class="hidden fade-in">
+                <div class="text-center mb-8">
+                     <h2 class="text-3xl font-bold text-gray-800">Uji Kefahaman Anda!</h2>
+                     <p class="text-gray-600 mt-2">Pilih jawapan yang paling tepat. Semoga berjaya!</p>
+                </div>
+               
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Questions will be injected here by JS -->
+                </div>
+
+                <div id="quiz-controls" class="text-center mt-10">
+                     <button id="submit-quiz-btn" class="btn-secondary px-8 py-3 text-lg font-bold rounded-full shadow-lg">Hantar Jawapan</button>
+                </div>
+
+                <div id="quiz-result" class="hidden text-center mt-10 p-8 bg-green-100 border-2 border-green-300 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-green-800">Keputusan Kuiz</h3>
+                    <p class="text-4xl font-bold my-4 text-pink-600" id="score"></p>
+                    <p class="text-gray-700" id="score-message"></p>
+                    <div class="flex justify-center gap-4 mt-6">
+                        <button id="retry-quiz-btn" class="btn-primary px-8 py-3 text-lg font-bold rounded-full shadow-lg">
+                            <i class="fas fa-redo-alt mr-2"></i> Cuba Lagi
+                        </button>
+                        <button id="review-quiz-btn" class="btn-secondary hidden px-8 py-3 text-lg font-bold rounded-full shadow-lg">
+                            <i class="fas fa-search mr-2"></i> Semak Jawapan
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Quiz Review Section -->
+            <section id="quiz-review-section" class="hidden fade-in">
+                 <div class="text-center mb-8">
+                     <h2 class="text-3xl font-bold text-gray-800">Semakan Jawapan</h2>
+                     <p class="text-gray-600 mt-2">Kaji semula soalan dan jawapan anda.</p>
+                </div>
+                <div id="review-container" class="space-y-6">
+                    <!-- Review content will be injected here by JS -->
+                </div>
+                <div class="text-center mt-10">
+                    <button id="back-to-quiz-btn" class="btn-primary px-8 py-3 text-lg font-bold rounded-full shadow-lg">
+                        <i class="fas fa-arrow-left mr-2"></i> Kembali
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="text-center text-gray-500 py-6">
+        <p>&copy; 2025 Modul Fizik Cemerlang. Hak Cipta Terpelihara.</p>
+    </footer>
+
+    <script>
+        // Navigation Logic
+        const navNota = document.getElementById('nav-nota');
+        const navKuiz = document.getElementById('nav-kuiz');
+        const notaSection = document.getElementById('nota-section');
+        const kuizSection = document.getElementById('kuiz-section');
+        const quizReviewSection = document.getElementById('quiz-review-section');
+        const quizContainer = document.getElementById('quiz-container');
+
+        navNota.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('nota');
+            setActive(navNota);
+        });
+
+        navKuiz.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('kuiz');
+            setActive(navKuiz);
+            startQuiz();
+        });
+
+        function showSection(sectionName) {
+            notaSection.classList.add('hidden');
+            kuizSection.classList.add('hidden');
+            quizReviewSection.classList.add('hidden');
+            if (sectionName === 'nota') notaSection.classList.remove('hidden');
+            else if (sectionName === 'kuiz') kuizSection.classList.remove('hidden');
+            else if (sectionName === 'review') quizReviewSection.classList.remove('hidden');
+        }
+
+        function setActive(navLink) {
+            navNota.classList.remove('active');
+            navKuiz.classList.remove('active');
+            navLink.classList.add('active');
+        }
+
+        // Hydraulic Simulation Logic
+        const f1Input = document.getElementById('f1');
+        const a1Input = document.getElementById('a1');
+        const a2Input = document.getElementById('a2');
+        const f1Val = document.getElementById('f1-val');
+        const a1Val = document.getElementById('a1-val');
+        const a2Val = document.getElementById('a2-val');
+        const f2Result = document.getElementById('f2-result');
+
+        function updateSimulation() {
+            const f1 = parseFloat(f1Input.value);
+            const a1 = parseFloat(a1Input.value);
+            const a2 = parseFloat(a2Input.value);
+
+            f1Val.textContent = `${f1} N`;
+            a1Val.textContent = `${a1} m²`;
+            a2Val.textContent = `${a2} m²`;
+
+            if (a1 > 0) {
+                const f2 = (f1 * a2) / a1;
+                f2Result.textContent = `${f2.toFixed(2)} N`;
+            } else {
+                f2Result.textContent = 'Error';
+            }
+        }
+
+        [f1Input, a1Input, a2Input].forEach(input => {
+            input.addEventListener('input', updateSimulation);
+        });
+        
+        // Initial calculation on load
+        updateSimulation();
+
+        // Quiz Logic
+        const quizData = [
+            { question: "Prinsip Pascal menyatakan bahawa tekanan yang dikenakan ke atas suatu bendalir terkurung akan dipindahkan...", answers: ["secara seragam ke seluruh bendalir itu.", "dengan nilai yang semakin berkurang.", "hanya pada bahagian bawah bendalir.", "dengan nilai yang semakin bertambah."], correct: "secara seragam ke seluruh bendalir itu.", explanation: "Ini adalah definisi asas Prinsip Pascal. Tekanan tidak berubah nilai dan disebarkan ke semua arah dalam bendalir yang tertutup." },
+            { question: "Manakah antara berikut merupakan ungkapan matematik yang betul bagi sistem hidraulik berdasarkan Prinsip Pascal?", answers: ["F₁/A₁ = F₂/A₂", "F₁A₁ = F₂A₂", "P = Fv", "P = hρg"], correct: "F₁/A₁ = F₂/A₂", explanation: "Prinsip Pascal menyatakan tekanan (P) adalah sama di kedua-dua omboh. Oleh kerana P = F/A, maka P₁ = P₂, yang membawa kepada F₁/A₁ = F₂/A₂." },
+            { question: "Sebuah jek hidraulik digunakan untuk mengangkat sebuah kereta. Mengapakah daya output yang terhasil lebih besar daripada daya input?", answers: ["Kerana luas permukaan omboh besar lebih besar daripada omboh kecil.", "Kerana bendalir hidraulik mempunyai ketumpatan yang tinggi.", "Kerana tekanan pada omboh besar lebih tinggi daripada omboh kecil.", "Kerana isipadu bendalir yang dipindahkan adalah besar."], correct: "Kerana luas permukaan omboh besar lebih besar daripada omboh kecil.", explanation: "Menurut formula F₂ = F₁ * (A₂/A₁), apabila luas omboh besar (A₂) lebih besar daripada luas omboh kecil (A₁), daya output (F₂) akan digandakan." },
+            { question: "Dalam sebuah sistem hidraulik, daya input 50 N dikenakan pada omboh kecil yang mempunyai luas permukaan 0.02 m². Jika luas permukaan omboh besar ialah 0.4 m², hitungkan daya output yang terhasil.", answers: ["1000 N", "500 N", "2500 N", "4 N"], correct: "1000 N", explanation: "Menggunakan F₁/A₁ = F₂/A₂.  F₂ = (F₁ * A₂) / A₁ = (50 N * 0.4 m²) / 0.02 m² = 1000 N." },
+            { question: "Omboh input sebuah pam hidraulik mempunyai jejari 5 cm manakala omboh output mempunyai jejari 20 cm. Jika daya 100 N dikenakan pada omboh input, berapakah daya yang terhasil pada omboh output? [Luas bulatan = πj²]", answers: ["1600 N", "400 N", "800 N", "2000 N"], correct: "1600 N", explanation: "Nisbah luas A₂/A₁ = (π(20)²)/(π(5)²) = 400/25 = 16. Maka F₂ = F₁ * 16 = 100 N * 16 = 1600 N." },
+            { question: "Dalam sistem brek hidraulik yang berfungsi dengan baik, tekanan yang dihasilkan oleh silinder utama apabila pedal brek ditekan adalah...", answers: ["sama dengan tekanan yang bertindak pada silinder brek di roda.", "lebih kecil daripada tekanan yang bertindak pada silinder brek di roda.", "lebih besar daripada tekanan yang bertindak pada silinder brek di roda.", "sifar apabila kereta tidak bergerak."], correct: "sama dengan tekanan yang bertindak pada silinder brek di roda.", explanation: "Prinsip Pascal menjamin bahawa tekanan yang dikenakan pada satu titik (silinder utama) akan dipindahkan dengan nilai yang sama ke titik lain (silinder brek di roda)." },
+            { question: "Apakah kesan jika terdapat gelembung udara terperangkap di dalam bendalir brek hidraulik?", answers: ["Daya yang dipindahkan berkurang kerana udara boleh dimampatkan.", "Daya yang dipindahkan bertambah kerana udara lebih ringan.", "Brek akan berfungsi seperti biasa tanpa sebarang kesan.", "Bendalir brek akan mendidih dengan lebih cepat."], correct: "Daya yang dipindahkan berkurang kerana udara boleh dimampatkan.", explanation: "Prinsip Pascal hanya berkesan pada bendalir yang tidak boleh dimampatkan. Udara yang boleh dimampatkan akan menyerap sebahagian daya, menyebabkan pemindahan tekanan menjadi tidak cekap." },
+            { question: "Sebuah jek hidraulik mempunyai luas omboh input 0.01 m² dan luas omboh output 0.25 m². Berapakah kelebihan mekanikal sistem ini?", answers: ["25", "2.5", "250", "0.04"], correct: "25", explanation: "Kelebihan mekanikal (Mechanical Advantage) bagi sistem hidraulik ialah nisbah daya output kepada daya input (F₂/F₁), yang juga sama dengan nisbah luas (A₂/A₁). Jadi, 0.25 / 0.01 = 25." },
+            { question: "Rajah menunjukkan satu sistem hidraulik ringkas. Jika F₁ = 20 N, A₁ = 5 cm², dan A₂ = 100 cm², berapakah jisim, m, yang boleh diangkat? [Ambil g = 10 N/kg]", answers: ["40 kg", "20 kg", "400 kg", "200 kg"], correct: "40 kg", explanation: "F₂ = (F₁ * A₂) / A₁ = (20 N * 100 cm²) / 5 cm² = 400 N. Berat = mg, maka m = Berat / g = 400 N / 10 N/kg = 40 kg." },
+            { question: "Mengapakah minyak lebih sesuai digunakan berbanding air sebagai bendalir hidraulik dalam jentera berat?", answers: ["Minyak bertindak sebagai pelincir dan mencegah karat.", "Air mempunyai takat didih yang lebih tinggi.", "Air lebih mudah dimampatkan berbanding minyak.", "Minyak mempunyai ketumpatan yang lebih rendah."], correct: "Minyak bertindak sebagai pelincir dan mencegah karat.", explanation: "Selain memindahkan tekanan, minyak mempunyai ciri-ciri tambahan iaitu melincirkan bahagian bergerak dan melindungi komponen logam daripada pengaratan." },
+            { question: "Untuk mengangkat omboh besar setinggi 1 cm, omboh kecil perlu ditolak ke bawah pada jarak yang...", answers: ["lebih besar daripada 1 cm.", "sama dengan 1 cm.", "lebih kecil daripada 1 cm.", "bergantung pada daya yang dikenakan."], correct: "lebih besar daripada 1 cm.", explanation: "Menurut prinsip keabadian tenaga, kerja yang dilakukan adalah sama (Kerja = Daya x Jarak). Oleh kerana daya input kecil, ia memerlukan jarak yang lebih besar untuk menghasilkan kerja yang sama dengan daya output yang besar pada jarak yang kecil." },
+            { question: "Tekanan sebanyak 50 kPa dikenakan pada omboh input sebuah sistem hidraulik. Jika luas permukaan omboh output ialah 0.5 m², berapakah daya yang bertindak ke atasnya? [1 kPa = 1000 Pa]", answers: ["25 000 N", "250 N", "2500 N", "100 000 N"], correct: "25 000 N", explanation: "Tekanan P = 50 kPa = 50 000 Pa. Daya F = P * A = 50 000 Pa * 0.5 m² = 25 000 N." },
+            { question: "Antara alat berikut, yang manakah TIDAK beroperasi berdasarkan Prinsip Pascal?", answers: ["Pam tayar basikal", "Kerusi gunting rambut hidraulik", "Sistem brek lori", "Mesin pemampat sampah hidraulik"], correct: "Pam tayar basikal", explanation: "Pam tayar basikal berfungsi dengan memampatkan udara (gas), bukan menggunakan bendalir terkurung yang tidak boleh dimampatkan seperti dalam Prinsip Pascal." },
+            { question: "Seorang mekanik mendapati jek hidrauliknya tidak dapat mengangkat beban seperti biasa. Antara berikut, apakah kemungkinan puncanya?", answers: ["Kebocoran bendalir dalam sistem.", "Menggunakan minyak dengan kelikatan yang terlalu tinggi.", "Suhu persekitaran terlalu sejuk.", "Jek diletakkan di atas permukaan yang tidak rata."], correct: "Kebocoran bendalir dalam sistem.", explanation: "Kebocoran akan menyebabkan bendalir keluar dari sistem tertutup. Ini menghalang tekanan daripada dipindahkan dengan cekap ke omboh besar." },
+            { question: "Sistem hidraulik A mempunyai nisbah A₂/A₁ = 10. Sistem hidraulik B mempunyai nisbah A₂/A₁ = 20. Jika daya input yang sama dikenakan pada kedua-dua sistem, maka...", answers: ["Daya output sistem B adalah dua kali ganda daya output sistem A.", "Daya output sistem A adalah dua kali ganda daya output sistem B.", "Daya output kedua-dua sistem adalah sama.", "Tekanan dalam sistem B adalah dua kali ganda tekanan dalam sistem A."], correct: "Daya output sistem B adalah dua kali ganda daya output sistem A.", explanation: "Daya output adalah berkadar terus dengan nisbah A₂/A₁. Oleh kerana nisbah untuk sistem B (20) adalah dua kali ganda nisbah sistem A (10), daya outputnya juga akan menjadi dua kali ganda." },
+            { question: "Tekanan didefinisikan sebagai...", answers: ["Daya per unit luas.", "Jisim per unit isipadu.", "Kerja yang dilakukan per unit masa.", "Perubahan halaju per unit masa."], correct: "Daya per unit luas.", explanation: "Ini adalah definisi asas bagi tekanan dalam fizik, dengan formula P = F/A." },
+            { question: "Daya output sebanyak 5000 N dihasilkan oleh omboh besar seluas 0.2 m². Jika luas omboh kecil ialah 0.01 m², berapakah daya input yang diperlukan?", answers: ["250 N", "500 N", "100 N", "100 000 N"], correct: "250 N", explanation: "Menggunakan F₁/A₁ = F₂/A₂. F₁ = (F₂ * A₁) / A₂ = (5000 N * 0.01 m²) / 0.2 m² = 250 N." },
+            { question: "Apakah unit S.I. yang betul bagi daya dan luas dalam formula Prinsip Pascal?", answers: ["Newton (N) dan meter persegi (m²)", "Kilogram (kg) dan sentimeter persegi (cm²)", "Pascal (Pa) dan meter (m)", "Newton (N) dan meter padu (m³)"], correct: "Newton (N) dan meter persegi (m²)", explanation: "Dalam Sistem Antarabangsa (S.I.), unit asas untuk daya ialah Newton (N) dan untuk luas ialah meter persegi (m²)." },
+            { question: "Prinsip kerja sistem hidraulik adalah berdasarkan prinsip keabadian...", answers: ["Tenaga", "Momentum", "Jisim", "Cas"], correct: "Tenaga", explanation: "Kerja yang dilakukan pada omboh input (Tenaga input) adalah sama dengan kerja yang dilakukan oleh omboh output (Tenaga output), dengan mengabaikan geseran. Ini adalah satu contoh aplikasi Prinsip Keabadian Tenaga." },
+            { question: "Sebuah picagari besar dan kecil disambungkan dengan satu tiub dan diisi dengan air. Apabila omboh picagari kecil ditolak, didapati omboh picagari besar bergerak ke atas. Pernyataan manakah yang menerangkan pemerhatian ini?", answers: ["Tekanan dipindahkan secara seragam melalui air.", "Air boleh dimampatkan dengan mudah.", "Daya yang bertindak pada kedua-dua omboh adalah sama.", "Jisim air di dalam kedua-dua picagari adalah sama."], correct: "Tekanan dipindahkan secara seragam melalui air.", explanation: "Ini adalah demonstrasi ringkas Prinsip Pascal. Tekanan yang dikenakan pada omboh kecil dipindahkan tanpa perubahan nilai ke seluruh bahagian air, menyebabkan omboh besar ditolak ke atas." }
+        ];
+
+        const submitBtn = document.getElementById('submit-quiz-btn');
+        const retryBtn = document.getElementById('retry-quiz-btn');
+        const reviewBtn = document.getElementById('review-quiz-btn');
+        const backToQuizBtn = document.getElementById('back-to-quiz-btn');
+        const quizResult = document.getElementById('quiz-result');
+        const quizControls = document.getElementById('quiz-controls');
+        const reviewContainer = document.getElementById('review-container');
+        const scoreElement = document.getElementById('score');
+        const scoreMessageElement = document.getElementById('score-message');
+
+        let userAnswers = {};
+        let questionsForReview = [];
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startQuiz() {
+            showSection('kuiz');
+            quizContainer.innerHTML = '';
+            userAnswers = {};
+            questionsForReview = [];
+            quizResult.classList.add('hidden');
+            reviewBtn.classList.add('hidden');
+            quizControls.classList.remove('hidden');
+            submitBtn.disabled = false;
+
+            const shuffledQuestions = shuffle([...quizData]);
+
+            shuffledQuestions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'p-6 bg-white rounded-xl shadow-md border border-gray-200';
+                
+                const questionText = `<p class="font-bold text-lg text-gray-800 mb-4">${index + 1}. ${q.question}</p>`;
+                
+                const shuffledAnswers = shuffle([...q.answers]);
+                const options = shuffledAnswers.map(answer => `
+                    <div class="quiz-option p-3 my-2 rounded-lg cursor-pointer" data-question-index="${index}" data-answer="${answer}">
+                        ${answer}
+                    </div>
+                `).join('');
+
+                questionElement.innerHTML = questionText + `<div class="options-container">${options}</div>`;
+                quizContainer.appendChild(questionElement);
+            });
+
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const qIndex = option.dataset.questionIndex;
+                    const answer = option.dataset.answer;
+                    userAnswers[qIndex] = answer;
+                    
+                    const parentOptions = option.closest('.options-container');
+                    parentOptions.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            });
+        }
+        
+        submitBtn.addEventListener('click', () => {
+            let score = 0;
+            const displayedQuestions = Array.from(quizContainer.children).map((el, i) => {
+                const questionText = el.querySelector('p').textContent.substring(el.querySelector('p').textContent.indexOf('.') + 2);
+                return quizData.find(q => q.question === questionText);
+            });
+
+            questionsForReview = [];
+
+            displayedQuestions.forEach((q, index) => {
+                const optionsContainer = quizContainer.children[index];
+                const selectedAnswer = userAnswers[index] || null;
+                let isCorrect = selectedAnswer === q.correct;
+                if (isCorrect) score++;
+
+                questionsForReview.push({
+                    question: q.question,
+                    answers: Array.from(optionsContainer.querySelectorAll('.quiz-option')).map(opt => opt.dataset.answer),
+                    correctAnswer: q.correct,
+                    userAnswer: selectedAnswer,
+                    explanation: q.explanation
+                });
+                
+                const options = optionsContainer.querySelectorAll('.quiz-option');
+                options.forEach(option => {
+                    if (option.dataset.answer === q.correct) {
+                        option.classList.add('correct');
+                    } else if (option.dataset.answer === selectedAnswer && !isCorrect) {
+                        option.classList.add('incorrect');
+                    }
+                });
+            });
+
+            scoreElement.textContent = `${score} / ${quizData.length}`;
+            let message = "";
+            const percentage = (score / quizData.length) * 100;
+            if (percentage === 100) message = "Hebat! Anda pakar Prinsip Pascal!";
+            else if (percentage >= 80) message = "Cemerlang! Usaha yang sangat baik!";
+            else if (percentage >= 50) message = "Bagus! Teruskan usaha untuk lebih faham.";
+            else message = "Jangan putus asa! Cuba kaji semula nota dan cuba lagi.";
+            
+            scoreMessageElement.textContent = message;
+            
+            quizResult.classList.remove('hidden');
+            reviewBtn.classList.remove('hidden');
+            quizControls.classList.add('hidden');
+            submitBtn.disabled = true;
+            quizResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        retryBtn.addEventListener('click', startQuiz);
+        
+        reviewBtn.addEventListener('click', () => {
+            showSection('review');
+            reviewContainer.innerHTML = '';
+
+            questionsForReview.forEach((item, index) => {
+                const reviewElement = document.createElement('div');
+                reviewElement.className = 'p-6 bg-white rounded-xl shadow-md border border-gray-200';
+
+                let optionsHTML = item.answers.map(answer => {
+                    let classes = 'p-3 my-2 rounded-lg';
+                    if (answer === item.correctAnswer) {
+                        classes += ' correct';
+                    } else if (answer === item.userAnswer) {
+                        classes += ' incorrect';
+                    }
+                    return `<div class="${classes}">${answer}</div>`;
+                }).join('');
+
+                reviewElement.innerHTML = `
+                    <p class="font-bold text-lg text-gray-800 mb-4">${index + 1}. ${item.question}</p>
+                    <div>${optionsHTML}</div>
+                    <div class="mt-4 p-3 review-explanation rounded-lg">
+                        <p><strong class="text-green-700">Penerangan:</strong> ${item.explanation}</p>
+                    </div>
+                `;
+                reviewContainer.appendChild(reviewElement);
+            });
+            quizReviewSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        backToQuizBtn.addEventListener('click', () => {
+            showSection('kuiz');
+            quizResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+    </script>
+</body>
+</html>
+
